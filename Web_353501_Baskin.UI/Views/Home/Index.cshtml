@@ -1,0 +1,77 @@
+﻿<h1 class="text-dark">@ViewData["LabTitle"]</h1>
+
+<h2 class="text-dark">List</h2>
+
+<ol type="A">
+@for (int i = 0; i < 5; ++i)
+{
+<li>Element @i</li>
+}
+</ol>
+
+<hr class="table-group-divider"/>
+
+<form class="form-inline" method="post">
+<h2>Form</h2>
+
+<select class="form-control from-select mb-3" name="selectionDemo"
+asp-items="@ViewBag.ListItems">
+</select>
+
+<div class="row mb-3">
+	<span class="col-sm-2"></span>
+
+	<div class="col-8">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" name="checkbox1" id="checkbox1">
+			<label class="form-check-label" for="gridCheck">Checkbox 1</label>
+		</div>
+
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" name="checkbox2" id="checkbox1">
+			<label class="form-check-label" for="gridCheck">Checkbox 2</label>
+		</div>
+	</div>
+</div>
+
+<fieldset class="row mb-3">
+	<span class="col-sm-2"></span>
+					
+	<div class="col-8 row">
+		<div class="col-2">
+			<input class="form-check-input" type="radio" name="radios" id="radio1" value="1" checked>
+			<label class="form-check-label" for="radio1">
+				Radio-1
+			</label>
+		</div>
+		<div class="col-2">
+			<input class="form-check-input" type="radio" name="radios" id="radio2" value="2">
+			<label class="form-check-label" for="radio2">
+				Radio-2
+			</label>
+		</div>
+		<div class="col-2">
+			<input class="form-check-input" type="radio" name="radios" id="radio3" value="3">
+			<label class="form-check-label" for="radio3">
+				Radio-3
+			</label>
+		</div>
+	</div>
+</fieldset>
+
+<div class="row mb-3 g-2">
+	<label class="col-sm-2 col-form-label">Username:</label>
+	<div class="col-8">
+		<input type="text" class="form-control" name="username" id="username">
+	</div>
+</div>
+
+<div class="row mb-3 g-2">
+	<label class="col-sm-2 col-form-label">Password:</label>
+	<div class="col-8">
+		<input type="password" class="form-control" name="password" id="password">
+	</div>
+</div>
+
+<button class="row btn btn-primary">Confirm</button>
+</form>

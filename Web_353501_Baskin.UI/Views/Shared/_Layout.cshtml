@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+	<header>
+		<div class="container">
+			<nav class="navbar bg-dark navbar-expand-md border-bottom border-body" data-bs-theme="dark">
+				<partial name="_MenuPartial"/>
+
+				<partial name="_UserInfoPartial"/>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		@RenderBody()
+	</main>
+
+	<footer>
+		<div class="container">
+			<div class="navbar bg-dark navbar-expand-md border-bottom border-body"
+				 data-bs-theme="dark">
+				<div class="navbar-nav ms-auto">
+					<a class="nav-item nav-link" href="http://facebook.com">
+						<i class="bi bi-facebook" style="font-size: 2rem"></i>
+					</a>
+					<a class="nav-item nav-link" href="http://x.com">
+						<i class="bi bi-twitter-x" style="font-size: 2rem"></i>
+					</a>
+					<a class="nav-item nav-link" href="http://telegram.com">
+						<i class="bi bi-telegram" style="font-size: 2rem"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+
+		@await RenderSectionAsync("Scripts", required: false);
+	
+
+</body>
+</html>
