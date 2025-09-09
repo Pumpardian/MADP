@@ -1,14 +1,14 @@
 using Web_353501_Baskin.UI.Extensions;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContext<ItemContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ItemContext") ?? throw new InvalidOperationException("Connection string 'ItemContext' not found.")));
+var api = builder.Configuration.GetValue<string>("UriData:ApiUri");
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.RegisterCustomServices();
+
+builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt => opt.BaseAddress = new Uri(api + "categories"));
+builder.Services.AddHttpClient<IProductService, ApiProductService>(opt => opt.BaseAddress = new Uri(api + "items"));
 
 var app = builder.Build();
 

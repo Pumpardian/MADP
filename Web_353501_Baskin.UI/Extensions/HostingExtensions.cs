@@ -4,9 +4,9 @@
     {
         public static void RegisterCustomServices(this WebApplicationBuilder builder)
         {
-            builder.Services
-                .AddScoped<ICategoryService, MemoryCategoryService>()
-                .AddScoped<IProductService, MemoryProductService>();
+            //builder.Services
+            //    .AddScoped<ICategoryService, MemoryCategoryService>()
+            //    .AddScoped<IProductService, MemoryProductService>();
         }
     }
 }

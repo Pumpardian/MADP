@@ -1,0 +1,6 @@
+@Web_353501_Baskin.API_HostAddress = http://localhost:5287
+
+GET {{Web_353501_Baskin.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
