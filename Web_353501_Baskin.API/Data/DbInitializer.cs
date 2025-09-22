@@ -40,10 +40,10 @@ namespace Web_353501_Baskin.API.Data
                 [
                     new Item()
                     {
-                        Name = "I5 12500F",
+                        Name = "I5 12400F",
                         Description = "Budget high performance CPU by Intel",
                         Price = 179.99,
-                        Image = "../Images/i5-12500f.jpg",
+                        Image = $"{baseUrl}/Images/i5-12400f.jpg",
                         Category = categories.Find(c => c.NormalizedName == "processors")
                     },
                     new Item()
@@ -51,15 +51,15 @@ namespace Web_353501_Baskin.API.Data
                         Name = "R5 5600X",
                         Description = "Budget high performance CPU by AMD",
                         Price = 185.99,
-                        Image = "../Images/r5-5600x.jpg",
+                        Image = $"{baseUrl}/Images/r5-5600x.jpg",
                         Category = categories.Find(c => c.NormalizedName == "processors")
                     },
                     new Item()
                     {
                         Name = "I5 12500",
-                        Description = "Budget high performance CPU by Intel with graphics",
+                        Description = "Budget high performance CPU by Intel with integrated graphics",
                         Price = 189.99,
-                        Image = "../Images/i5-12500.jpg",
+                        Image = $"{baseUrl}/Images/i5-12500.jpg",
                         Category = categories.Find(c => c.NormalizedName == "processors")
                     },
                     new Item()
@@ -67,7 +67,7 @@ namespace Web_353501_Baskin.API.Data
                         Name = "R5 5600",
                         Description = "Budget high performance CPU by AMD standard version",
                         Price = 165.99,
-                        Image = "../Images/r5-5600.jpg",
+                        Image = $"{baseUrl}/Images/r5-5600.jpg",
                         Category = categories.Find(c => c.NormalizedName == "processors")
                     },
                 ];

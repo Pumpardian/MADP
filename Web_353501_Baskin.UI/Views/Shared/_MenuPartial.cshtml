@@ -1,14 +1,17 @@
 ﻿@{
-	var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLower() ?? String.Empty;
+	var area = ViewContext.RouteData.Values["area"]?.ToString()?.ToLower() ?? string.Empty;
+	var page = ViewContext.RouteData.Values["page"]?.ToString()?.ToLower() ?? string.Empty;
+	var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLower() ?? string.Empty;
 }
 
 <a class="navbar-brand" asp-controller="home" asp-action="index"/>
 
 <div class="navbar-nav">
-	<a class="nav-item nav-link @(controller == "home" ? "active" : "")"
-	   asp-controller="home" asp-action="Index">LabWork 1</a>
-	<a class="nav-item nav-link @(controller == "product" ? "active" : "")"
-	   asp-controller="product" asp-action="Index">Catalog</a>
-	<a class="nav-item nav-link @(controller == "admin" ? "active" : "")"
-	   asp-area="admin" asp-page="/index">Administration</a>
+	<a class="nav-item nav-link @(area == "" && controller == "home" ? "active" : "")"
+	   asp-controller="home" asp-action="Index" asp-area="">LabWork 1</a>
+	<a class="nav-item nav-link @(area == "" && controller == "product" ? "active" : "")"
+	   asp-controller="product" asp-action="Index" asp-area="">Catalog</a>
+	<a class="nav-item nav-link @(area == "admin" && page == "/items/index" ? "active" : "")" asp-area="admin"
+	   asp-area="admin" asp-page="/items/index">Administration</a>
+	<span>@(controller)</span>
 </div>

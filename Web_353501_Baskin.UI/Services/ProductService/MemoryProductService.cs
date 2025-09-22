@@ -25,10 +25,10 @@ namespace Web_353501_Baskin.UI.Services.ProductService
                     new Item()
                     {
                         Id = 1,
-                        Name = "I5 12500F",
+                        Name = "I5 12400F",
                         Description = "Budget high performance CPU by Intel",
                         Price = 179.99,
-                        Image = "../Images/i5-12500f.jpg",
+                        Image = "../Images/i5-12400f.jpg",
                         Category = _categories.Find(c => c.NormalizedName == "processors")
                     },
                     new Item()
