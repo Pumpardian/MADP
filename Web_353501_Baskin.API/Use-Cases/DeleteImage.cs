@@ -18,7 +18,7 @@ namespace Web_353501_Baskin.API.Use_Cases
             }
 
             var fileName = item.Image;
-            var filePath = Path.Combine(imagePath, fileName!);
+            var filePath = Path.Combine(imagePath, Path.GetFileName(fileName!));
 
             if (File.Exists(filePath))
             {

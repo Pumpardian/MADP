@@ -1,14 +1,16 @@
-﻿using System.Text;
+﻿using System.Net.Http;
+using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
+using Web_353501_Baskin.UI.Services.Authentication;
 
 namespace Web_353501_Baskin.UI.Services.ProductService
 {
-    public class ApiProductService(HttpClient httpClient, IConfiguration configuration, ILogger<ApiProductService> logger) : IProductService
+    public class ApiProductService(HttpClient httpClient, IConfiguration configuration, ILogger<ApiProductService> logger, ITokenAccessor tokenAccessor) : IProductService
     {
         private readonly HttpClient _client = httpClient;
         private readonly IConfiguration _configuration = configuration;
         private readonly ILogger _logger = logger;
+        private readonly ITokenAccessor _tokenAccessor = tokenAccessor;
         private readonly JsonSerializerOptions _serializerOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
         public async Task<ResponseData<Item>> CreateProductAsync(Item item, IFormFile? formFile)
@@ -28,6 +30,16 @@ namespace Web_353501_Baskin.UI.Services.ProductService
             content.Add(data, "item");
 
             request.Content = content;
+
+            try
+            {
+                await _tokenAccessor.SetAuthorizationHeaderAsync(_client, false);
+            }
+            catch (Exception e)
+            {
+                return ResponseData<Item>.Error($"Object was not created. Error: {e.Message}");
+            }
+
             var response = await _client.SendAsync(request, CancellationToken.None);
 
             if (response.IsSuccessStatusCode)
@@ -41,6 +53,16 @@ namespace Web_353501_Baskin.UI.Services.ProductService
 
         public async Task DeleteProductAsync(int id)
         {
+            try
+            {
+                await _tokenAccessor.SetAuthorizationHeaderAsync(_client, false);
+            }
+            catch (Exception e)
+            {
+                ResponseData<Item>.Error($"Object was not deleted. Error: {e.Message}");
+                return;
+            }
+
             var response = await _client.DeleteAsync($"{_client.BaseAddress!.AbsoluteUri}/{id}");
             response.EnsureSuccessStatusCode();
         }
@@ -49,6 +71,15 @@ namespace Web_353501_Baskin.UI.Services.ProductService
         {
             var urlString = new StringBuilder($"{_client.BaseAddress!.AbsoluteUri}");
             urlString.Append($"/{id}");
+
+            try
+            {
+                await _tokenAccessor.SetAuthorizationHeaderAsync(_client, false);
+            }
+            catch (Exception e)
+            {
+                return ResponseData<Item>.Error($"Object was not get. Error: {e.Message}");
+            }
 
             var response = await _client.GetAsync(new Uri(urlString.ToString()));
             if (response.IsSuccessStatusCode)

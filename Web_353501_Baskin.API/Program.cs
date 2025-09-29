@@ -1,14 +1,30 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using System.Reflection;
+using System.Security.AccessControl;
 using Web_353501_Baskin.API.Data;
 using Web_353501_Baskin.API.EndPoints;
+using Web_353501_Baskin.API.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var authServer = builder.Configuration.GetSection("AuthServer").Get<AuthServerData>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, o =>
+{
+    o.MetadataAddress = $"{authServer.Host}/realms/{authServer.Realm}/.well-known/openid-configuration";
+    o.Authority = $"{authServer.Host}/realms/{authServer.Realm}";
+    o.Audience = "account";
+    o.RequireHttpsMetadata = false;
+});
+
+builder.Services.AddAuthorization(o =>
+{
+    o.AddPolicy("admin", p => p.RequireRole("POWER-USER"));
+});
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres")));
@@ -40,8 +56,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
-
 app.MapControllers();
 
 app.UseStaticFiles();
@@ -51,5 +65,8 @@ app.MapStaticAssets();
 app.MapItemEndpoints();
 
 app.MapCategoryEndpoints();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Run();

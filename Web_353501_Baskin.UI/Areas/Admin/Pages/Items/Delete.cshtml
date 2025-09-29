@@ -43,6 +43,7 @@
             @Html.DisplayFor(model => model.Item.Image)
         </dd>
     </dl>
+    <img src="@Model.Item.Image" class="form-control" style="max-width:256px; max-height:256px" />
     
     <form method="post">
         <input type="hidden" asp-for="Item.Id" />

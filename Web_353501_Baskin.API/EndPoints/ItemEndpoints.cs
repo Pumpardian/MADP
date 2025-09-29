@@ -4,7 +4,6 @@ using Web_353501_Baskin.API.Data;
 using Web_353501_Baskin.Domain.Entities;
 using MediatR;
 using Web_353501_Baskin.API.Use_Cases;
-using Microsoft.AspNetCore.Components.Forms;
 using Web_353501_Baskin.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
@@ -14,7 +13,7 @@ public static class ItemEndpoints
 {
     public static void MapItemEndpoints (this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/api/items").WithTags(nameof(Item)).DisableAntiforgery();
+        var group = routes.MapGroup("/api/items").WithTags(nameof(Item)).DisableAntiforgery().RequireAuthorization("admin");
 
         group.MapGet("/", async (IMediator mediator, string? category, int pageNumber = 1, int pageSize = 3) =>
         {
@@ -22,7 +21,8 @@ public static class ItemEndpoints
             return TypedResults.Ok(data);
         })
         .WithName("GetAllItems")
-        .WithOpenApi();
+        .WithOpenApi()
+        .AllowAnonymous();
 
         group.MapGet("/{id}", async Task<Results<Ok<ResponseData<Item>>, NotFound>> (IMediator mediator, int id) =>
         {
@@ -31,23 +31,6 @@ public static class ItemEndpoints
         })
         .WithName("GetItemById")
         .WithOpenApi();
-
-        //group.MapPut("/{id}", async Task<Results<Ok, NotFound>> (int id, Item item, AppDbContext db) =>
-        //{
-        //    var affected = await db.Items
-        //        .Where(model => model.Id == id)
-        //        .ExecuteUpdateAsync(setters => setters
-        //            .SetProperty(m => m.Id, item.Id)
-        //            .SetProperty(m => m.Name, item.Name)
-        //            .SetProperty(m => m.Description, item.Description)
-        //            .SetProperty(m => m.CategoryId, item.CategoryId)
-        //            .SetProperty(m => m.Price, item.Price)
-        //            .SetProperty(m => m.Image, item.Image)
-        //            );
-        //    return affected == 1 ? TypedResults.Ok() : TypedResults.NotFound();
-        //})
-        //.WithName("UpdateItem")
-        //.WithOpenApi();
 
         group.MapPut("/{id}", async Task<Results<Ok, NotFound>> ([FromForm] string item, [FromForm] IFormFile? file, AppDbContext db, IMediator mediator) =>
         {
@@ -71,15 +54,6 @@ public static class ItemEndpoints
         })
         .WithName("UpdateItem")
         .WithOpenApi();
-
-        //group.MapPost("/", async (Item item, AppDbContext db) =>
-        //{
-        //    db.Items.Add(item);
-        //    await db.SaveChangesAsync();
-        //    return TypedResults.Created($"/api/Item/{item.Id}",item);
-        //})
-        //.WithName("CreateItem")
-        //.WithOpenApi();
 
         group.MapPost("/", async ([FromForm] string item, [FromForm] IFormFile? file, AppDbContext db, IMediator mediator) =>
         {
