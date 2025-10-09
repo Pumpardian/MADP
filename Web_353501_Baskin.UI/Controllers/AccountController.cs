@@ -13,7 +13,6 @@ namespace Web_353501_Baskin.UI.Controllers
     public class AccountController(IHttpContextAccessor contextAccessor, HttpClient httpClient, ITokenAccessor tokenAccessor,
         IOptions<KeycloakData> options, IFileService fileService) : Controller
     {
-
         public IActionResult Register()
         {
             return View(new RegisterUserViewModel());

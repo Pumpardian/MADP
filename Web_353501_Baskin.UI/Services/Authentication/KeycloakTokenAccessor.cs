@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 using System.Net.Http.Headers;
+using System.Text.Json.Nodes;
 using Web_353501_Baskin.UI.Models;
 
 namespace Web_353501_Baskin.UI.Services.Authentication
@@ -47,8 +48,8 @@ namespace Web_353501_Baskin.UI.Services.Authentication
                 throw new HttpRequestException(response.StatusCode.ToString());
             }
 
-            var token = await _httpContext.GetTokenAsync("access_token");
-            return token!;
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonObject.Parse(jsonString)["access_token"].GetValue<string>();
         }
     }
 }

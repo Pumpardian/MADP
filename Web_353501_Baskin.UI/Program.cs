@@ -40,7 +40,8 @@ builder.Services
                     options.MetadataAddress = $"{keycloakData.Host}/realms/{keycloakData.Realm}/.well-known/openid-configuration";
                 });
 
-builder.Services.AddAuthorization(options => options.AddPolicy("admin", p => p.RequireRole("POWER-USER")));
+builder.Services.AddAuthorization(options =>
+                    options.AddPolicy("admin", p => p.RequireRole("POWER-USER")));
 
 var app = builder.Build();
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Web_353501_Baskin.UI.Extensions;
 
 namespace Web_353501_Baskin.UI.Controllers
 {
@@ -36,6 +37,11 @@ namespace Web_353501_Baskin.UI.Controllers
             ViewBag.Categories = categoryResponse.Data;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = productResponse.Data!.TotalPages;
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("_ProductListPartial", productResponse.Data);
+            }
 
             return View(productResponse.Data);
         }

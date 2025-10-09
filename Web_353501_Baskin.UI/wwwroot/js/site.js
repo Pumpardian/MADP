@@ -1,4 +1,12 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿$(document).ready(function () {
+    $('.page-link').on('click', function (e) {
+        e.preventDefault();
+        var url = $(this).attr('href');
+        loadPageContent(url);
+    });
 
-// Write your JavaScript code.
+    function loadPageContent(url) {
+        $('#itemContainer').load(url + ' #itemContainer > *', function (response, status, xhr) {
+        });
+    }
+});
