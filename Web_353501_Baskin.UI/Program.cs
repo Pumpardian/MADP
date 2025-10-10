@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+using Serilog;
 using Web_353501_Baskin.UI.Extensions;
+using Web_353501_Baskin.UI.Middleware;
 using Web_353501_Baskin.UI.Models;
 using Web_353501_Baskin.UI.Services.CartService;
 
@@ -41,11 +43,21 @@ builder.Services
                     options.MetadataAddress = $"{keycloakData.Host}/realms/{keycloakData.Realm}/.well-known/openid-configuration";
                 });
 
+builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 builder.Services.AddScoped<Cart>(SessionCart.GetCart);
 
 builder.Services.AddAuthorization(options =>
                     options.AddPolicy("admin", p => p.RequireRole("POWER-USER")));
+
+
+var logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddSerilog();
 
 var app = builder.Build();
 
@@ -74,5 +86,7 @@ app.MapControllerRoute(
 app.MapRazorPages().RequireAuthorization("admin");
 
 app.UseSession();
+
+app.UseMiddleware<SerilogLoggerMiddleware>();
 
 app.Run();
