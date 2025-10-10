@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web_353501_Baskin.Domain", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web_353501_Baskin.API", "Web_353501_Baskin.API\Web_353501_Baskin.API.csproj", "{0EED3436-E916-4A73-BB08-E77798E5629E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web_353501_Baskin.Tests", "Web_353501_Baskin.Tests\Web_353501_Baskin.Tests.csproj", "{DDAB3B72-FCC4-484E-8DD9-0ECCFCD467B5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{0EED3436-E916-4A73-BB08-E77798E5629E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0EED3436-E916-4A73-BB08-E77798E5629E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0EED3436-E916-4A73-BB08-E77798E5629E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DDAB3B72-FCC4-484E-8DD9-0ECCFCD467B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDAB3B72-FCC4-484E-8DD9-0ECCFCD467B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDAB3B72-FCC4-484E-8DD9-0ECCFCD467B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDAB3B72-FCC4-484E-8DD9-0ECCFCD467B5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
