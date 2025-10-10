@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
 using Web_353501_Baskin.UI.Models;
 using Web_353501_Baskin.UI.Services.Authentication;
+using Web_353501_Baskin.UI.Services.CartService;
 using Web_353501_Baskin.UI.Services.FileService;
 
 namespace Web_353501_Baskin.UI.Extensions

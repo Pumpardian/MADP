@@ -3,11 +3,14 @@ using Web_353501_Baskin.UI.Extensions;
 
 namespace Web_353501_Baskin.UI.Controllers
 {
+    [Route("Catalog")]
     public class ProductController(ICategoryService categoryService, IProductService productService) : Controller
     {
         ICategoryService _categoryService = categoryService;
         IProductService _productService = productService;
 
+        [Route("")]
+        [Route("{category?}")]
         public async Task<IActionResult> Index(string? category, int pageNumber = 1)
         {
             var categoryResponse = await _categoryService.GetCategoryListAsync();

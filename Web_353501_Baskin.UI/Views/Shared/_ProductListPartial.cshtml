@@ -17,11 +17,20 @@
                             <p class="card-text"><small class="text-body-secondary">@item.Price$</small></p>
                         </div>
                         <div class="card-footer text-center">
-                            <a asp-controller="Cart" asp-action="Add" asp-route-id="@item.Id"
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <a asp-controller="Cart" asp-action="Add" asp-route-id="@item.Id"
                                 asp-route-returnurl="@(ViewContext.HttpContext.Request.Path + ViewContext.HttpContext.Request.QueryString)"
-                            class="btn btn-primary">
-                                Add to cart <i class="bi bi-cart"></i>
-                            </a>
+                                class="btn btn-primary">
+                                    Add to cart <i class="bi bi-cart"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">
+                                    SignIn to add to cart
+                                </a>
+                            }
                         </div>
                     </div>
                 </div>

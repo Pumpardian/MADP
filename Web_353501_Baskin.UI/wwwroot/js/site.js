@@ -2,11 +2,6 @@
     $('.page-link').on('click', function (e) {
         e.preventDefault();
         var url = $(this).attr('href');
-        loadPageContent(url);
+        $('#itemContainer').load(url + ' #itemContainer > *', function (response, status, xhr) {});
     });
-
-    function loadPageContent(url) {
-        $('#itemContainer').load(url + ' #itemContainer > *', function (response, status, xhr) {
-        });
-    }
 });

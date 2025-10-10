@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Web_353501_Baskin.UI.Extensions;
 using Web_353501_Baskin.UI.Models;
+using Web_353501_Baskin.UI.Services.CartService;
 
 var builder = WebApplication.CreateBuilder(args);
 var api = builder.Configuration.GetValue<string>("UriData:ApiUri");
@@ -40,6 +41,9 @@ builder.Services
                     options.MetadataAddress = $"{keycloakData.Host}/realms/{keycloakData.Realm}/.well-known/openid-configuration";
                 });
 
+builder.Services.AddSession();
+builder.Services.AddScoped<Cart>(SessionCart.GetCart);
+
 builder.Services.AddAuthorization(options =>
                     options.AddPolicy("admin", p => p.RequireRole("POWER-USER")));
 
@@ -59,10 +63,16 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.MapRazorPages().RequireAuthorization("admin");
+
+app.UseSession();
 
 app.Run();

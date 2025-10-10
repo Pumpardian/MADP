@@ -7,18 +7,26 @@ using Web_353501_Baskin.API.Use_Cases;
 using Web_353501_Baskin.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
+using Microsoft.Extensions.Caching.Hybrid;
 namespace Web_353501_Baskin.API.EndPoints;
 
 public static class ItemEndpoints
 {
     public static void MapItemEndpoints (this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/api/items").WithTags(nameof(Item)).DisableAntiforgery().RequireAuthorization("admin");
+        var group = routes.MapGroup("/api/items").WithTags(nameof(Item)).DisableAntiforgery();
 
-        group.MapGet("/", async (IMediator mediator, string? category, int pageNumber = 1, int pageSize = 3) =>
+        group.MapGet("/{category:alpha?}", async (IMediator mediator, HybridCache cache, string? category, int pageNumber = 1, int pageSize = 3) =>
         {
-            var data = await mediator.Send(new GetListOfItems(category, pageNumber, pageSize));
-            return TypedResults.Ok(data);
+            var cachedData = await cache.GetOrCreateAsync($"items_{category}_{pageNumber}",
+                async data => await mediator.Send(new GetListOfItems(category, pageNumber, pageSize)),
+                options: new HybridCacheEntryOptions
+                {
+                    Expiration = TimeSpan.FromMinutes(1),
+                    LocalCacheExpiration = TimeSpan.FromSeconds(30)
+                });
+
+            return TypedResults.Ok(cachedData);
         })
         .WithName("GetAllItems")
         .WithOpenApi()
@@ -30,7 +38,8 @@ public static class ItemEndpoints
             return data.IsSuccessful ? TypedResults.Ok(data) : TypedResults.NotFound();
         })
         .WithName("GetItemById")
-        .WithOpenApi();
+        .WithOpenApi()
+        .RequireAuthorization();
 
         group.MapPut("/{id}", async Task<Results<Ok, NotFound>> ([FromForm] string item, [FromForm] IFormFile? file, AppDbContext db, IMediator mediator) =>
         {
@@ -53,7 +62,8 @@ public static class ItemEndpoints
             return affected == 1 ? TypedResults.Ok() : TypedResults.NotFound();
         })
         .WithName("UpdateItem")
-        .WithOpenApi();
+        .WithOpenApi()
+        .RequireAuthorization("admin");
 
         group.MapPost("/", async ([FromForm] string item, [FromForm] IFormFile? file, AppDbContext db, IMediator mediator) =>
         {
@@ -67,7 +77,8 @@ public static class ItemEndpoints
             return TypedResults.Created($"/api/Item/{newItem!.Id}", newItem);
         })
         .WithName("CreateItem")
-        .WithOpenApi();
+        .WithOpenApi()
+        .RequireAuthorization("admin");
 
         group.MapDelete("/{id}", async Task<Results<Ok, NotFound>> (int id, AppDbContext db, IMediator mediator) =>
         {
@@ -78,6 +89,7 @@ public static class ItemEndpoints
             return affected == 1 ? TypedResults.Ok() : TypedResults.NotFound();
         })
         .WithName("DeleteItem")
-        .WithOpenApi();
+        .WithOpenApi()
+        .RequireAuthorization("admin");
     }
 }

@@ -38,6 +38,16 @@ builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 
 builder.Services.AddMediatR(configuration => configuration.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
+builder.Services.AddHybridCache();
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.InstanceName = "Web_353501_Baskin";
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+});
+
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+
 var app = builder.Build();
 
 await DbInitializer.SeedData(app);
@@ -68,5 +78,7 @@ app.MapCategoryEndpoints();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseSession();
 
 app.Run();
