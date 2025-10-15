@@ -16,7 +16,7 @@ public static class ItemEndpoints
     {
         var group = routes.MapGroup("/api/items").WithTags(nameof(Item)).DisableAntiforgery();
 
-        group.MapGet("/{category:alpha?}", async (IMediator mediator, HybridCache cache, string? category, int pageNumber = 1, int pageSize = 3) =>
+        group.MapGet("/", async (IMediator mediator, HybridCache cache, string? category, int pageNumber = 1, int pageSize = 3) =>
         {
             var cachedData = await cache.GetOrCreateAsync($"items_{category}_{pageNumber}",
                 async data => await mediator.Send(new GetListOfItems(category, pageNumber, pageSize)),
